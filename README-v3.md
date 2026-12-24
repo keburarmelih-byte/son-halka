@@ -65,8 +65,9 @@ Elendikten sonra maç sürer; yalnız hayaletler hayaletleri görür. 120 oyun s
 ## Ö5
 Rastgele hain, yakın numaralı kutuları üç kez renklendirir. Yalnız kesintisiz 2 saniye görünmüş değişiklik sorulabilir. 4/9. dakika isteğe bağlı oylama; ceza ve güç kaybı, beraberlikte ceza yok. Yerel bot simülasyonunda rol kullanıcıya özel UI ile gösterilir; gerçek cihazlar arası gizlilik sunucu altyapısı gerektirir. TEST: Beni hain yap, kutuya yaklaş, rengi değiştir; Hain oylaması başlat.
 
-## Ö6
-Fabrikada üç fiziksel not. Yaklaş, Notu al, Arşiv'den oku; yerel depolamada saklanır, anahtar parçası değildir. Diğer üç harita için dokuz not metni hazırlanmıştır fakat haritalar henüz eklenmedi. 12 notta final açıklaması görünür. TEST > Tüm notları ver, ayrı test kaydında 12 notu açar; normal ilerlemeyi değiştirmez. Botlar kendi maçlık notlarını toplayabilir. Test: normal modda not alıp sayfayı yenile; dev modunda tüm notları aç ve arşivi kontrol et.
 
 ### Birleşik sürüm düzeltmesi
 13. dakika test sıçramasında geçmiş oylamalar açılmaz. Normal zamanında açılan oylamalar gerçek süreleriyle devam eder. Hain oylamasında bot cevapları iptal edilir. 13. dakika sonrası sabotaj kapatılır.
+
+## v4.0.1 — Sadeleştirme 1
+Gizli hikâye, notlar, arşiv, bot notları ve notlara özel geliştirici komutu kaldırıldı. Anahtar parçaları, soru sahneleri, pres, zincir, testere ve diğer mekanikler değişmedi. Önceki tarayıcı kayıtları artık okunmaz veya yazılmaz. Test: normal ve dev modunda yeni maç başlat, soru cevapla, anahtar sayısını kontrol et; not ve arşiv arayüzü bulunmamalı. Sonraki sadeleştirme adımı onay bekler.
