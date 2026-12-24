@@ -1,0 +1,1 @@
+export function createGameClock(real=()=>performance.now()){let offset=0,frozen=null;return {now:()=> (frozen??real())-offset,pause(){if(frozen===null)frozen=real()},resume(){if(frozen!==null){offset+=real()-frozen;frozen=null}},get paused(){return frozen!==null}}}

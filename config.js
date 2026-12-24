@@ -1,7 +1,7 @@
 // Central configuration. Durations are milliseconds unless explicitly named Sec.
 const freeze=o=>{Object.values(o).forEach(v=>{if(v&&typeof v==='object')freeze(v)});return Object.freeze(o)};
 export const CONFIG=freeze({
-  version:'4.0-final',
+  version:'4.0',
   match:{durationSec:840,phaseSec:[300,600],fastScale:5,firstQuestionMs:3500,questionGapMs:16500,fastQuestionGapMs:2500,keyGoal:8,minPlayers:4,maxPlayers:8},
   chain:{radii:[0,9,16,23,30,37],minRadius:6.6,edgeRadius:41,lossDistance:7,deathRadius:5.2,pullSpeed:14},
   navigation:{gridStep:1.5,speed:6.5,collisionMargin:.38,segmentStep:.32,searchStep:.35,searchRadius:9,searchAngles:24},

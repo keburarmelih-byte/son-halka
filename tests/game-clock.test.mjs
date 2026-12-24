@@ -1,0 +1,1 @@
+import assert from 'node:assert/strict';import {createGameClock} from '../modules/game-clock.js';let t=100;const c=createGameClock(()=>t);c.pause();t=900;assert.equal(c.now(),100);c.resume();t=1000;assert.equal(c.now(),200);console.log('pause clock PASS');

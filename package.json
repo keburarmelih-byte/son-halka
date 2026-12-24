@@ -3,6 +3,6 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node tests/joker.test.mjs && node tests/sacrifice.test.mjs && node tests/loose-saw.test.mjs && node tests/bot-decisions.test.mjs && node tests/final.test.mjs"
+    "test": "node tests/joker.test.mjs && node tests/sacrifice.test.mjs && node tests/loose-saw.test.mjs && node tests/bot-decisions.test.mjs && node tests/final.test.mjs && node tests/game-clock.test.mjs"
   }
 }
