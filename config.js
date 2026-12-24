@@ -1,7 +1,7 @@
 // Central configuration. Durations are milliseconds unless explicitly named Sec.
 const freeze=o=>{Object.values(o).forEach(v=>{if(v&&typeof v==='object')freeze(v)});return Object.freeze(o)};
 export const CONFIG=freeze({
-  version:'3.1-joker',
+  version:'3.2-sacrifice',
   match:{durationSec:840,phaseSec:[300,600],fastScale:5,firstQuestionMs:3500,questionGapMs:16500,fastQuestionGapMs:2500,keyGoal:8,minPlayers:4,maxPlayers:8},
   chain:{radii:[0,9,16,23,30,37],minRadius:6.6,edgeRadius:41,lossDistance:7,deathRadius:5.2,pullSpeed:14},
   navigation:{gridStep:1.5,speed:6.5,collisionMargin:.38,segmentStep:.32,searchStep:.35,searchRadius:9,searchAngles:24},
@@ -11,7 +11,7 @@ export const CONFIG=freeze({
   fx:{shakeMs:600,heartbeatMs:1050,clankMinMs:105,clankRandomMs:80,flashMs:180,toastMs:2200,shakeAmplitude:.34},
   ui:{mapUpdateMs:85,maxFrameSec:.05},
   joker:{uses:1,replayMs:1000,extraAnswerMs:3000,captureIntervalMs:125,snapshotMaxWidth:960,botFinalDifficulty:.10,botTimeUseChance:.65,botDecisionMarginMs:200,botTimeBonus:.12,botReplayBonus:.18},
-  sacrifice:{distance:5,offerMs:10000,maxGifts:1,minDonorLevel:2},
+  sacrifice:{distance:5,offerMs:10000,maxGifts:1,minDonorLevel:2,botDelayMs:1800,botDelaySpreadMs:2300,botGiveChance:.48,botReciprocalChance:.75,uiRefreshMs:100,devRadius:8,devHoldMs:12000},
   looseSaw:{startSec:780,telegraphMs:1000,immunityMs:3000,contactLoss:1},
   ghostVote:{intervalSec:120,durationMs:15000,events:['blackout','steam','reverseBelts']},
   traitor:{maxChanges:3,minVisibleMs:2000,voteAtSec:[240,540],voteMs:20000,traitorLoss:2,innocentVoterLoss:1},

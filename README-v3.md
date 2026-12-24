@@ -40,3 +40,14 @@ Three.js CDN üzerinden yüklenir. Bu teslim botlu yerel maçtır. Sunucu otorit
 2. Yeni maçta Zincir Kilidi seç, kur. Geliştirici modunda iki defa '1 halka kaybettir': ilki 5/5, ikincisi 4/5 olmalı.
 3. Yeni maçta Ek Süre seç; aktif sorunun sayacı 3 sn artmalı, ikinci basış artış yapmamalı.
 4. Maç yenilenince yeni seçilen joker tek kullanımlık olarak sıfırlanır.
+
+## Teslim 3 — Ö2 Fedakârlık
+- Son halkaya inen kişinin çekilmesi tamamlandığında, 5 m içinde uygun bağışçılara 10 saniyelik teklif açılır. Mesafe teklif anında ölçülür; bağışçı daha sonra hareket edebilir. Tek halkalı veya hakkını harcamış kişi veremez. İlk kabul diğer teklifleri kapatır.
+- Bağışçı 1 halka kaybeder, alan 1 kazanır ve dışarı doğru hareket eder. Gönüllü bağış ceza değildir, Zincir Kilidi bunu engellemez veya tüketilmez. İki konum önceden doğrulanır.
+- Kurtarıcı son halkaya geldiğinde kurtardığı kişiye mesafesiz teklif gider. Uygunken reddeden veya süreyi geçiren Nankör unvanını alır. Başka biri kurtarırsa teklif iptal edilir. Fedakâr ve Nankör maçlık unvanlardır.
+- Botlar aynı kurallarla bağış yapabilir veya reddedebilir. Gerçek çok oyunculu sunucu henüz yoktur.
+### Ö2 test
+1. Dev modunda yeni maç, TEST > Yakın bot son halka. TEST panelini kapat, Kademe Ver. Sen 5→4, bot 1→2. Tekrar bağış yok.
+2. Yeni maç, TEST > Bot beni kurtarsın. Sen 1→2. TEST > Kurtarıcı son halka. TEST panelini kapat; mesafe 5 m'den fazla olmasına rağmen teklif görünür. Kabul et veya reddet; yeni maçta diğerini dene.
+3. Reddet ya da 10 sn bekle: Nankör. Kabul: Fedakâr. Joker kilidi gönüllü bağışta tüketilmez.
+4. Normal maçta soru, pres, joker ve bot hareketleri tekrar denenmeli.

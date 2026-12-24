@@ -1,1 +1,1 @@
-{"name":"son-halka","private":true,"type":"module","scripts":{"test":"node tests/joker.test.mjs"}}
+{"name":"son-halka","private":true,"type":"module","scripts":{"test":"node tests/joker.test.mjs && node tests/sacrifice.test.mjs"}}

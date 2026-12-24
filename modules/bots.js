@@ -10,5 +10,5 @@ function botLose(b){if(!b.lv)return false;if(b.joker?.type==='lock'&&b.joker.rem
 function updateBots(now,dt){const {phase,elapsed}=state;for(const b of bots){if(!b.lv)continue;if(b.answerAt&&now>=b.answerAt){b.answerAt=0;const correct=b.answerPlan?.correct??false;b.answerPlan=null;if(correct)b.pieces=Math.min(CONFIG.match.keyGoal,b.pieces+1);else botLose(b);updateMatchHud()}if(!b.lv)continue;if(now>b.next&&!b.route.length){b.next=now+int(...CONFIG.bots.moveDelayMs);for(let k=0;k<5;k++){const a=rand(0,Math.PI*2),r=rand(MIN+.3,R[b.lv]-.2),p=nearest(Math.cos(a)*r,Math.sin(a)*r,b.lv);if(p){b.route=pathfind(b.root.position,p,b.lv);if(b.route.length)break}}}const p=b.route[0];if(p){const dx=p.x-b.root.position.x,dz=p.z-b.root.position.z,d=Math.hypot(dx,dz),s=dt*CONFIG.bots.speed;if(d<=s+.01){b.root.position.set(p.x,0,p.z);b.route.shift()}else{b.root.position.x+=dx/d*s;b.root.position.z+=dz/d*s;b.model.rotation.y=Math.atan2(dx,dz)}b.model.position.y=Math.abs(Math.sin(elapsed*11))*.045;botChain(b)}else b.model.position.y=0}}
 
 function scheduleBotAnswers(now,duration,phase){for(const b of bots){if(!b.lv||b.answerAt)continue;b.answerPlan=planBotAnswer(b,now,duration,phase);b.answerAt=b.answerPlan.at}}
-return {bots,botGeo,setupBots,botLose,updateBots,scheduleBotAnswers};
+return {bots,botGeo,setupBots,botLose,updateBots,scheduleBotAnswers,botChain};
 }
