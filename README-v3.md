@@ -27,3 +27,16 @@ Three.js CDN üzerinden yüklenir. Bu teslim botlu yerel maçtır. Sunucu otorit
 8. Normal maçta soru, botlar, hareket, pres ve ses/ekran ayarlarını tekrar dene.
 
 Ö1–Ö6 bu teslimde uygulanmadı. Normal maçın ağ bağlantısı yoktur. Çevrim içi modda geliştirici komutları sunucu tarafından yetkilendirilmelidir; bu yerel panel ağ komutları üretmez.
+
+## Teslim 2 — Ö1 Joker
+- Maç menüsünde Tekrar Bak / Zincir Kilidi / Ek Süre seçilir. Maç boyunca yalnız bir kez.
+- Tekrar Bak: gözlem sırasında çizilmiş son ekran karesi, sadece yerel oyuncuya 1 sn gösterilir. Cevap süresi akmaya devam eder; 1 sn'den az kaldığında kullanılamaz. Cevaplar yeniden açılınca seçilebilir.
+- Zincir Kilidi: normal oyun sırasında veya soruda kurulur; ilk geçerli halka kaybını engeller. Test panelindeki zorunlu son kademe/eleme komutları jokeri atlar; '1 halka kaybettir' normal ceza yolunu kullanır.
+- Ek Süre: aktif cevap son tarihini 3000 ms uzatır. İkinci kez basılamaz.
+- Botlar üç tip arasında dağıtılır; belirsiz cevaplarda tekrar bakma ve ek süre, ilk cezada kilit kullanabilirler. Botlar olasılıksal hafıza modeli kullanır.
+- Joker çekirdeği DOM bağımsızdır. Bu sürüm yerel bot maçıdır, sunucu otoritesi henüz uygulanmamıştır.
+### Ö1 test
+1. Hızlı maçta Tekrar Bak seç. Gözlem sonrası cevapta jokeri aç; 1 sn sonra kapanır, ikinci kullanım engellenir.
+2. Yeni maçta Zincir Kilidi seç, kur. Geliştirici modunda iki defa '1 halka kaybettir': ilki 5/5, ikincisi 4/5 olmalı.
+3. Yeni maçta Ek Süre seç; aktif sorunun sayacı 3 sn artmalı, ikinci basış artış yapmamalı.
+4. Maç yenilenince yeni seçilen joker tek kullanımlık olarak sıfırlanır.
