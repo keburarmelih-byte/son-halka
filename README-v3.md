@@ -67,3 +67,6 @@ Rastgele hain, yakın numaralı kutuları üç kez renklendirir. Yalnız kesinti
 
 ## Ö6
 Fabrikada üç fiziksel not. Yaklaş, Notu al, Arşiv'den oku; yerel depolamada saklanır, anahtar parçası değildir. Diğer üç harita için dokuz not metni hazırlanmıştır fakat haritalar henüz eklenmedi. 12 notta final açıklaması görünür. TEST > Tüm notları ver, ayrı test kaydında 12 notu açar; normal ilerlemeyi değiştirmez. Botlar kendi maçlık notlarını toplayabilir. Test: normal modda not alıp sayfayı yenile; dev modunda tüm notları aç ve arşivi kontrol et.
+
+### Birleşik sürüm düzeltmesi
+13. dakika test sıçramasında geçmiş oylamalar açılmaz. Normal zamanında açılan oylamalar gerçek süreleriyle devam eder. Hain oylamasında bot cevapları iptal edilir. 13. dakika sonrası sabotaj kapatılır.

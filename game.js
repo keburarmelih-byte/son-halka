@@ -134,7 +134,7 @@ const ghostVote=createGhostVote({players:sacrificePlayers,apply:(event,now)=>fac
 const ghostView=createGhostView({THREE,scene,rig,bots,player});
 let botQuestionAt=0,ghostVoteKey='';
 function enterGhost(){if(spectator)return;cancelTrialForDev();level=0;pull=null;route=[];spectator=true;player.visible=false;chain.visible=false;marker.visible=false;resetPullFx();nextQuestion=performance.now()+CONFIG.match.firstQuestionMs;updateHud();updateMatchHud();notify('Elendin. Hayalet olarak maçın kaderini seç.')}
-function ghostTick(now,sec){ghostVote.tick(now,sec);if(spectator&&!traitor.voting&&!looseSaw.active&&now>=botQuestionAt){botQuestionAt=now+CONFIG.match.questionGapMs;scheduleBotAnswers(now,CONFIG.question.answerMs,phase)}}
+function ghostTick(now,sec){ghostVote.tick(now,sec);if(spectator&&!traitor.voting&&!looseSaw.active&&now>=botQuestionAt){botQuestionAt=now+CONFIG.match.questionGapMs;scheduleBotAnswers(now,CONFIG.question.answerMs,phase);for(const b of bots)if(b.lv&&b.answerPlan&&!b.answerPlan.witnessChecked){b.answerPlan.witnessChecked=true;const observed=traitor.question(b.id);if(observed)b.answerPlan.question=observed.type}}}
 function refreshGhost(now){
  ghostView.sync(spectator,active);$('ghostStatus').hidden=!active||!spectator;
  const v=active?ghostVote.view('local'):null;$('ghostVotePanel').hidden=!v;if(!v){ghostVoteKey='';return}
@@ -149,10 +149,10 @@ const sabotageSpark=new THREE.Mesh(new THREE.SphereGeometry(.35,6,5),new THREE.M
 function unlockTraitAudio(){try{if(!$('soundSetting').checked)return;const A=window.AudioContext||window.webkitAudioContext;if(A){traitAudio??=new A();if(traitAudio.state==='suspended')traitAudio.resume().catch(()=>{})}}catch{}}
 function sabotageChange(id,color,now){const o=sabotageObjects.find(o=>o.id===id);if(!o)return false;o.color=color;o.material.color.setHex(CONFIG.traitor.colorHex[color]);sabotageSpark.position.set(o.x,1.05,o.z);sabotageSpark.visible=true;sparkUntil=now+CONFIG.traitor.sparkMs;try{if(traitAudio?.state==='running'&&$('soundSetting').checked){const t=traitAudio.currentTime,osc=traitAudio.createOscillator(),gain=traitAudio.createGain();osc.type='square';osc.frequency.value=1100;gain.gain.setValueAtTime(.035,t);gain.gain.exponentialRampToValueAtTime(.001,t+.065);osc.connect(gain).connect(traitAudio.destination);osc.start(t);osc.stop(t+.07)}}catch{}return true}
 function traitPenalty(id,count){if(id==='local'){for(let i=0;i<count&&level>0;i++)shorten({sawContact:true});if(!level&&!pull)enterGhost()}else{const b=bots.find(x=>x.id===id);for(let i=0;b?.lv&&i<count;i++)botLose(b)}updateHud();updateMatchHud()}
-const traitor=createTraitor({players:sacrificePlayers,objects:()=>sabotageObjects,change:sabotageChange,penalize:traitPenalty,onVote:()=>{if(challenge)cancelTrialForDev()},onResult:r=>{notify(r.kind==='caught'?'Hain bulundu. Gücü kapatıldı.':r.kind==='innocent'?'Masum suçlandı. Oy verenler halka kaybetti.':'Oylama sonuçsuz. Ceza yok.');nextQuestion=Math.max(nextQuestion,performance.now()+CONFIG.match.firstQuestionMs)}});
+const traitor=createTraitor({players:sacrificePlayers,objects:()=>sabotageObjects,change:sabotageChange,penalize:traitPenalty,onVote:()=>{if(challenge)cancelTrialForDev();for(const b of bots){b.answerAt=0;b.answerPlan=null}},onResult:r=>{notify(r.kind==='caught'?'Hain bulundu. Gücü kapatıldı.':r.kind==='innocent'?'Masum suçlandı. Oy verenler halka kaybetti.':'Oylama sonuçsuz. Ceza yok.');nextQuestion=Math.max(nextQuestion,performance.now()+CONFIG.match.firstQuestionMs)}});
 let sampleAt=-Infinity,traitVoteKey='';
 const visibilityRay=new THREE.Raycaster();
-function visibleObject(id){const o=sabotageObjects.find(x=>x.id===id);if(!o||challenge||factory.blackout||factory.eventKind==='steam'||document.hidden||spectator)return false;
+function visibleObject(id){const o=sabotageObjects.find(x=>x.id===id);if(!o||challenge||factory.blackout||factory.eventKind==='steam'||document.hidden||spectator||!$('journal').hidden||traitor.voting)return false;
  const point=new THREE.Vector3(o.x,.85,o.z),projected=point.clone().project(camera);if(Math.abs(projected.x)>.97||Math.abs(projected.y)>.97||projected.z<-1||projected.z>1)return false;
  const origin=point.clone().add(offset.clone().normalize().multiplyScalar(60));visibilityRay.set(origin,point.clone().sub(origin).normalize());visibilityRay.far=origin.distanceTo(point)-.22;
  const hits=visibilityRay.intersectObjects(scene.children,true);
@@ -162,9 +162,9 @@ function refreshTrait(now){
  sabotageSpark.visible=now<sparkUntil;const v=active&&!spectator?traitor.view('local'):null;$('traitVotePanel').hidden=!v;
  if(v){$('traitVoteTimer').textContent=Math.max(0,Math.ceil((v.deadline-now)/1000))+' sn';const key=v.deadline+':'+v.voted+':'+v.candidates.map(x=>x.id).join(',');if(key!==traitVoteKey){traitVoteKey=key;const list=$('traitVoteChoices');list.replaceChildren();for(const item of v.candidates){const b=document.createElement('button');b.textContent=item.name;b.disabled=v.voted;b.onclick=()=>{traitor.vote('local',item.id,performance.now());refreshTrait(performance.now())};list.append(b)}$('traitVoteInfo').textContent=v.voted?'Oyun kaydedildi.':'İstersen oy vermeden bekle.'}}
  else traitVoteKey='';
- const role=traitor.own('local'),near=active&&level>0&&!challenge&&!pull&&!traitor.voting&&role.isTraitor&&!role.disabled&&role.remaining?traitor.nearby('local'):[];$('traitorStatus').hidden=!active||!role.isTraitor||spectator;$('traitorStatus').textContent='GİZLİ HAIN · '+(role.remaining??0)+' değişiklik';$('sabotage').hidden=!near.length;$('sabotage').textContent=near.length?'Kutu '+near[0].id+' rengini değiştir':'Sabotaj';
+ const role=traitor.own('local'),near=active&&level>0&&!challenge&&!pull&&!looseSaw.active&&!traitor.voting&&role.isTraitor&&!role.disabled&&role.remaining?traitor.nearby('local'):[];$('traitorStatus').hidden=!active||!role.isTraitor||spectator;$('traitorStatus').textContent='GİZLİ HAIN · '+(role.remaining??0)+' değişiklik';$('sabotage').hidden=!near.length;$('sabotage').textContent=near.length?'Kutu '+near[0].id+' rengini değiştir':'Sabotaj';
 }
-$('sabotage').onclick=()=>{if(!active||!level||challenge||pull)return;const o=traitor.nearby('local')[0];if(o)traitor.alter('local',o.id,performance.now())};
+$('sabotage').onclick=()=>{if(!active||!level||challenge||pull||looseSaw.active)return;const o=traitor.nearby('local')[0];if(o)traitor.alter('local',o.id,performance.now())};
 function traitTick(now,sec){
  traitor.tick(now,sec,looseSaw.active||factory.blackout);
  if(now-sampleAt>=CONFIG.traitor.sampleMs){sampleAt=now;if(level>0)traitor.observe('local',now,visibleObject);

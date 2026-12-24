@@ -12,8 +12,8 @@ export function createDevController(api,registry){
   if(id==='giftRescue')return api.sacrificeTest('rescue');
   if(id==='giftReturn')return api.sacrificeTest('reciprocal');
   if(id==='eliminate')return api.eliminate();
-  if(id==='vote'){if(registry.dispatch('ghostVote','testVote',{}).handled)return 'Hayalet oylaması isteği gönderildi. Oy verebilmek için elenmiş olmalısın.';fixture.vote=true;return 'Test oylaması isteği kaydedildi. Ö4/Ö5 henüz etkin değil.'}
-  if(id==='traitVote'){return registry.dispatch('traitor','testVote',{}).handled?'Hain oylaması tetiklendi.':'Hain oylaması kullanılamıyor.'}
+  if(id==='vote'){const r=registry.dispatch('ghostVote','testVote',{});if(r.handled)return r.result?'Hayalet oylaması başladı. Yalnız elenenler oy verebilir.':'Hayalet oylaması zaten açık.';fixture.vote=true;return 'Test oylaması isteği kaydedildi. Ö4/Ö5 henüz etkin değil.'}
+  if(id==='traitVote'){return registry.dispatch('traitor','testVote',{}).result?'Hain oylaması tetiklendi.':'Hain oylaması zaten açık veya iptal edilmiş.'}
   if(id==='traitor'){if(registry.dispatch('traitor','testAssign',{player:'local'}).handled)return 'Hain senaryosu tetiklendi.';fixture.traitor=true;return 'Test oyuncusu hain olarak işaretlendi. Ö5 henüz etkin değil.'}
   if(id==='notes'){if(registry.dispatch('story','testGrantAll',{}).handled)return '12 test notu ve hikâye finali açıldı. Normal kayıt ayrı.';fixture.notes=CONFIG.story.totalNotes;return '12/12 test notu verildi. Gerçek tarayıcı ilerlemesi değiştirilmedi.'}
   throw new Error('Unknown test command: '+id);

@@ -6,7 +6,7 @@ export function createGhostVote({players,apply,random=Math.random,onResult=()=>{
  function start(now){if(round)return false;round={deadline:now+c.durationMs,votes:new Map(),botAt:now+c.botVoteDelayMs};return true}
  function vote(id,event,now){if(!round||now>=round.deadline||!dead(id)||!c.events.includes(event)||round.votes.has(id))return false;round.votes.set(id,event);return true}
  function tick(now,sec){
-  if(!round&&sec>=next&&next<CONFIG.match.durationSec){next=(Math.floor(sec/c.intervalSec)+1)*c.intervalSec;start(now)}
+  if(!round&&sec>=next&&next<CONFIG.match.durationSec){const due=Math.floor(sec/c.intervalSec)*c.intervalSec;next=due+c.intervalSec;if(sec-due<=c.scheduleGraceSec)start(now)}
   if(!round)return;
   if(now>=round.botAt&&now<round.deadline)for(const p of players())if(p.bot&&p.level===0&&!round.votes.has(p.id))vote(p.id,c.events[Math.floor(random()*c.events.length)],now);
   if(now>=round.deadline){const counts=c.events.map(e=>[e,[...round.votes.values()].filter(v=>v===e).length]),max=Math.max(...counts.map(x=>x[1])),winners=counts.filter(x=>x[1]===max);const winner=winners[Math.floor(random()*winners.length)][0];last={winner,counts};round=null;apply(winner,now);onResult(last)}
