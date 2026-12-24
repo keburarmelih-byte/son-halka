@@ -6,7 +6,7 @@ export const CONFIG=freeze({
   chain:{radii:[0,9,16,23,30,37],minRadius:6.6,edgeRadius:41,lossDistance:7,deathRadius:5.2,pullSpeed:14},
   navigation:{gridStep:1.5,speed:6.5,collisionMargin:.38,segmentStep:.32,searchStep:.35,searchRadius:9,searchAngles:24},
   question:{observeSec:4,holdObserveSec:5,lampChangeSec:1.6,answerMs:10000,finalAnswerMs:5000,doorRunMs:1100},
-  bots:{speed:4.2,spawnRadius:29,startDelayMs:[500,2500],moveDelayMs:[4000,8500],answerMinMs:700,reactionMaxMs:[9300,10600,6300],skills:[.65,.72,.79,.84,.89,.93,.96],phaseDifficulty:[0,.08,.15],trapDifficulty:.07,timeDecisionMs:350,timeUseChance:.65},
+  bots:{speed:4.2,spawnRadius:29,startDelayMs:[500,2500],moveDelayMs:[4000,8500],answerMinMs:700,reactionMaxMs:[9300,10600,6300],skills:[.65,.72,.79,.84,.89,.93,.96],phaseDifficulty:[0,.08,.15],trapDifficulty:.07,timeDecisionMs:350,timeUseChance:.65,pressChance:.7,pressStartSec:315,pressSpreadSec:130,gateJudgementSec:.18},
   factory:{blackoutAtSec:112,blackoutMs:8500,press:{entry:[-6,-13],exit:[6,-13],minLevel:2,approachMs:30000,runMs:21000,cooldownMs:4000,questionDelayMs:3500,entryTolerance:.85,laneHalfWidth:2.05,sideLimit:7.3,hitHalfWidth:1,hitHalfDepth:1.9,finishX:5.15,finishTolerance:1.2},beltSpeed:1.55},
   fx:{shakeMs:600,heartbeatMs:1050,clankMinMs:105,clankRandomMs:80,flashMs:180,toastMs:2200,shakeAmplitude:.34},
   ui:{mapUpdateMs:85,maxFrameSec:.05},
