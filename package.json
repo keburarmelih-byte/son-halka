@@ -1,1 +1,8 @@
-{"name":"son-halka","private":true,"type":"module","scripts":{"test":"node tests/joker.test.mjs && node tests/sacrifice.test.mjs && node tests/loose-saw.test.mjs && node tests/ghost-vote.test.mjs && node tests/traitor.test.mjs"}}
+{
+  "name": "son-halka",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node tests/joker.test.mjs && node tests/sacrifice.test.mjs && node tests/loose-saw.test.mjs && node tests/bot-decisions.test.mjs"
+  }
+}
