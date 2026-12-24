@@ -61,3 +61,6 @@ Three.js CDN üzerinden yüklenir. Bu teslim botlu yerel maçtır. Sunucu otorit
 
 ## Ö4
 Elendikten sonra maç sürer; yalnız hayaletler hayaletleri görür. 120 oyun saniyesinde bir 15 gerçek saniyelik oy, kazanan fabrika olayı 9 saniye uygulanır. Test: Beni ele > Oylama başlat > bir olay seç. Botlar ve oylamasız rastgele seçim desteklenir.
+
+## Ö5
+Rastgele hain, yakın numaralı kutuları üç kez renklendirir. Yalnız kesintisiz 2 saniye görünmüş değişiklik sorulabilir. 4/9. dakika isteğe bağlı oylama; ceza ve güç kaybı, beraberlikte ceza yok. Yerel bot simülasyonunda rol kullanıcıya özel UI ile gösterilir; gerçek cihazlar arası gizlilik sunucu altyapısı gerektirir. TEST: Beni hain yap, kutuya yaklaş, rengi değiştir; Hain oylaması başlat.
