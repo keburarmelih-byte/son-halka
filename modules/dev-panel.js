@@ -12,7 +12,7 @@ export function createDevController(api,registry){
   if(id==='giftRescue')return api.sacrificeTest('rescue');
   if(id==='giftReturn')return api.sacrificeTest('reciprocal');
   if(id==='eliminate')return api.eliminate();
-  if(id==='vote'){if(registry.dispatch('ghostVote','testVote',{}).handled)return 'Hayalet oylaması tetiklendi.';fixture.vote=true;return 'Test oylaması isteği kaydedildi. Ö4/Ö5 henüz etkin değil.'}
+  if(id==='vote'){if(registry.dispatch('ghostVote','testVote',{}).handled)return 'Hayalet oylaması isteği gönderildi. Oy verebilmek için elenmiş olmalısın.';fixture.vote=true;return 'Test oylaması isteği kaydedildi. Ö4/Ö5 henüz etkin değil.'}
   if(id==='traitor'){if(registry.dispatch('traitor','testAssign',{player:'local'}).handled)return 'Hain senaryosu tetiklendi.';fixture.traitor=true;return 'Test oyuncusu hain olarak işaretlendi. Ö5 henüz etkin değil.'}
   if(id==='notes'){if(registry.dispatch('story','testGrantAll',{}).handled)return 'Not senaryosu tetiklendi.';fixture.notes=CONFIG.story.totalNotes;return '12/12 test notu verildi. Gerçek tarayıcı ilerlemesi değiştirilmedi.'}
   throw new Error('Unknown test command: '+id);

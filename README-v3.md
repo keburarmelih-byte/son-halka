@@ -58,3 +58,6 @@ Three.js CDN üzerinden yüklenir. Bu teslim botlu yerel maçtır. Sunucu otorit
 - Tüm yaşayan oyuncular hareketli ortak zincir merkezine bağlıdır. Testere hareket ederken sürüklenirler; yürüyerek direnebilirler. Mini harita ve hareket alanı merkeze göre güncellenir. Tek temas 1 halka, 3 sn dokunulmazlık; sürekli temas tekrar cezalandırılmaz. Yeniden ceza için ayrılma ve dokunulmazlığın bitmesi gerekir. Zincir Kilidi ilk cezayı engeller.
 - Dev TEST > 13. dakikaya atla; çizgi, alarm, sürüklenme, mini harita ve botları izle. TEST > Testere temas testi, oyuncuyu testerenin temas alanına koyar; hareket başladığında halka azalmasını ve 3 sn korumayı izle. Yeni maçla merkez ve dokunulmazlık sıfırlanır.
 - Yerel bot maçıdır. Çok oyunculu sunucu henüz yoktur.
+
+## Ö4
+Elendikten sonra maç sürer; yalnız hayaletler hayaletleri görür. 120 oyun saniyesinde bir 15 gerçek saniyelik oy, kazanan fabrika olayı 9 saniye uygulanır. Test: Beni ele > Oylama başlat > bir olay seç. Botlar ve oylamasız rastgele seçim desteklenir.

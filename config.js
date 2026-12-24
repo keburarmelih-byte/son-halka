@@ -1,7 +1,7 @@
 // Central configuration. Durations are milliseconds unless explicitly named Sec.
 const freeze=o=>{Object.values(o).forEach(v=>{if(v&&typeof v==='object')freeze(v)});return Object.freeze(o)};
 export const CONFIG=freeze({
-  version:'3.3-loose-saw',
+  version:'3.4-ghost',
   match:{durationSec:840,phaseSec:[300,600],fastScale:5,firstQuestionMs:3500,questionGapMs:16500,fastQuestionGapMs:2500,keyGoal:8,minPlayers:4,maxPlayers:8},
   chain:{radii:[0,9,16,23,30,37],minRadius:6.6,edgeRadius:41,lossDistance:7,deathRadius:5.2,pullSpeed:14},
   navigation:{gridStep:1.5,speed:6.5,collisionMargin:.38,segmentStep:.32,searchStep:.35,searchRadius:9,searchAngles:24},
@@ -13,7 +13,7 @@ export const CONFIG=freeze({
   joker:{uses:1,replayMs:1000,extraAnswerMs:3000,captureIntervalMs:125,snapshotMaxWidth:960,botFinalDifficulty:.10,botTimeUseChance:.65,botDecisionMarginMs:200,botTimeBonus:.12,botReplayBonus:.18},
   sacrifice:{distance:5,offerMs:10000,maxGifts:1,minDonorLevel:2,botDelayMs:1800,botDelaySpreadMs:2300,botGiveChance:.48,botReciprocalChance:.75,uiRefreshMs:100,devRadius:8,devHoldMs:12000},
   looseSaw:{startSec:780,telegraphMs:1000,immunityMs:3000,contactLoss:1,speed:5.5,spinSpeed:5.2,travelRadius:19,legMin:8,legMax:13,directions:24,routeStep:.5,bodyRadius:5.65,hitRadius:6,dragRatio:.78,tensionSpeed:.65,exitMargin:.25,warningWidth:.28,warningHeight:.11,alarmMs:2400,alarmPulseMs:400,alarmFreq:[420,650],alarmGain:.085,devContactOffset:5.8},
-  ghostVote:{intervalSec:120,durationMs:15000,events:['blackout','steam','reverseBelts']},
+  ghostVote:{intervalSec:120,durationMs:15000,events:['blackout','steam','reverseBelts'],eventMs:9000,ghostSpeed:8,ghostOpacity:.35,botVoteDelayMs:3000,steamDensity:.09,steamOpacity:.55},
   traitor:{maxChanges:3,minVisibleMs:2000,voteAtSec:[240,540],voteMs:20000,traitorLoss:2,innocentVoterLoss:1},
   story:{notesPerMap:3,totalNotes:12,mapIds:['factory','forest','mansion','fairground'],storageKey:'son-halka.story.v1'},
   dev:{queryKey:'dev',queryValue:'1',jumpSec:780}
