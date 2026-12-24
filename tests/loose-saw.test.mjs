@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict';
+import {createLooseSaw,sweptDistance} from '../modules/loose-saw.js';
+const ps=[{id:'a',level:5,x:6,z:0},{id:'b',level:5,x:24,z:0}];let hits=0,starts=0,warnings=0,drags=0;
+const core=createLooseSaw({clear:()=>true,players:()=>ps.map(p=>({...p})),drag:(id,p)=>{drags++;Object.assign(ps.find(x=>x.id===id),p)},hit:(id,n)=>{hits++;ps.find(x=>x.id===id).level-=n},random:()=>0,onStart:()=>starts++,onWarn:()=>warnings++});
+core.tick(0,.05,779);assert.equal(core.active,false);
+core.tick(1,.05,780);assert.equal(starts,1);assert.equal(core.mode,'warning');assert.equal(warnings,1);
+core.tick(1000,.05,781);assert.equal(core.anchor.x,0);assert.equal(drags,0);
+core.tick(1001,.05,781);assert.equal(core.mode,'moving');assert.equal(core.anchor.x,0);
+core.tick(1051,.05,781);assert.ok(core.anchor.x>0);assert.equal(drags,2);assert.equal(hits,1);assert.equal(ps[0].level,4);assert.equal(core.immuneUntil('a'),4051);
+for(let t=1101;t<=3001;t+=50)core.tick(t,.05,782);
+assert.equal(hits,1);
+assert.equal(sweptDistance({x:0,z:0},{x:-8,z:0},{x:8,z:0}),0);
+core.reset();assert.equal(core.active,false);assert.equal(core.anchor.x,0);assert.equal(core.immuneUntil('a'),0);
+// Re-entry during immunity does not cost another level, and a continuous touch stays latched.
+let p={id:'p',level:5,x:5.5,z:0},n=0;
+const c=createLooseSaw({clear:()=>true,players:()=>[{...p}],drag:()=>{},hit:()=>{n++;p.level--},random:()=>0});
+c.start(0);c.tick(1000,0,780);c.tick(1001,.01,780);assert.equal(n,1);
+p.x=-15;c.tick(1100,.01,780);p.x=5.5;c.tick(1200,.01,780);assert.equal(n,1);
+c.tick(4500,.01,780);assert.equal(n,1);
+p.x=-15;c.tick(4550,.01,780);p.x=5.5;c.tick(4600,.01,780);assert.equal(n,2);
+console.log('Loose saw tests passed');

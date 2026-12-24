@@ -51,3 +51,10 @@ Three.js CDN üzerinden yüklenir. Bu teslim botlu yerel maçtır. Sunucu otorit
 2. Yeni maç, TEST > Bot beni kurtarsın. Sen 1→2. TEST > Kurtarıcı son halka. TEST panelini kapat; mesafe 5 m'den fazla olmasına rağmen teklif görünür. Kabul et veya reddet; yeni maçta diğerini dene.
 3. Reddet ya da 10 sn bekle: Nankör. Kabul: Fedakâr. Joker kilidi gönüllü bağışta tüketilmez.
 4. Normal maçta soru, pres, joker ve bot hareketleri tekrar denenmeli.
+
+## Teslim 4 — Ö3 Kopan Testere
+- 13:00'da alarm, 1 saniye kırmızı yön çizgisi; ardından testere hareket eder. Her yeni rota öncesi aynı uyarı verilir. Rotalar fabrika engellerine göre seçilir.
+- Son dakika, fiziksel kaçışa ayrılır: devam eden soru/pres cezasız iptal edilir, yeni soru açılmaz. Hızlı testte oyun saati 5 kat hızlı, alarm/uyarı/dokunulmazlık gerçek saniye cinsindendir.
+- Tüm yaşayan oyuncular hareketli ortak zincir merkezine bağlıdır. Testere hareket ederken sürüklenirler; yürüyerek direnebilirler. Mini harita ve hareket alanı merkeze göre güncellenir. Tek temas 1 halka, 3 sn dokunulmazlık; sürekli temas tekrar cezalandırılmaz. Yeniden ceza için ayrılma ve dokunulmazlığın bitmesi gerekir. Zincir Kilidi ilk cezayı engeller.
+- Dev TEST > 13. dakikaya atla; çizgi, alarm, sürüklenme, mini harita ve botları izle. TEST > Testere temas testi, oyuncuyu testerenin temas alanına koyar; hareket başladığında halka azalmasını ve 3 sn korumayı izle. Yeni maçla merkez ve dokunulmazlık sıfırlanır.
+- Yerel bot maçıdır. Çok oyunculu sunucu henüz yoktur.
